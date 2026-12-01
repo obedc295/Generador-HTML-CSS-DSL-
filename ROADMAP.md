@@ -3,10 +3,7 @@
 > **Curso:** Compiladores — III PAC 2026
 > **Proyecto seleccionado:** *Generador de Interfaces Gráficas o HTML/CSS desde un DSL*
 > **Nombre del lenguaje:** `guacamaya`
-> **Fecha de presentación:** sábado 5 de diciembre de 2026 · 25 minutos · solo grupo + docente
-> **Se sube el informe** el mismo día (no el código; el código se demuestra en vivo)
-
----
+> **Fecha de presentación:** sábado 5 de diciembre de 2026 
 
 ## 1. Objetivo
 
