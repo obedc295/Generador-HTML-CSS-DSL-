@@ -1,0 +1,11 @@
+Ventana "Galeria" {
+    Texto "Nuestra galeria" [tamanho=28, alinear=center, color=negro]
+    Contenedor "principal" [ancho=800, margen=auto] {
+        Imagen "https://picsum.photos/400/250" [alt="Foto 1", ancho=400]
+        Imagen "https://picsum.photos/400/250" [alt="Foto 2", ancho=400]
+        Contenedor "pie" [fondo=gris, margen=8] {
+            Texto "Proyecto final de Compiladores" [alinear=center, color=blanco]
+            Boton "Ver mas" [color=azul, click=cargarMas]
+        }
+    }
+}
