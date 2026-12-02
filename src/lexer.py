@@ -2,7 +2,7 @@ import ply.lex as lex
 
 from .errors import LexicalError
 
-MODISMOS = {
+PALABRAS = {
     "chola": "VENTANA",
     "cheque": "BOTON",
     "chunche": "INPUT",
@@ -30,7 +30,7 @@ def canonico_atributo(nombre: str) -> str:
     return ATRIBUTOS.get(nombre.lower(), nombre.lower())
 
 
-RESERVED = {palabra.capitalize(): tipo for palabra, tipo in MODISMOS.items()}
+RESERVED = {palabra.capitalize(): tipo for palabra, tipo in PALABRAS.items()}
 
 tokens = (
     list(RESERVED.values())
