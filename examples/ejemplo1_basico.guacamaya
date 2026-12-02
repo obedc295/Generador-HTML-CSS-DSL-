@@ -1,5 +1,5 @@
 Chola "Mi App" {
-    Paja "Bienvenido a guacamaya" [macanazo=24, chainear=center]
+    Casaca "Bienvenido a guacamaya" [macanazo=24, chainear=center]
     Cheque "Guardar" [chinola=azul, tusa=blanco, zape=guardarDatos]
-    Chunche "Nombre" [jetabierta="Escriba su nombre", brazada=300]
+    Chunche "Nombre" [jetabierta="Escriba su nombre", recio=300]
 }

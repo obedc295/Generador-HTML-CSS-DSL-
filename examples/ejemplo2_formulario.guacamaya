@@ -1,11 +1,11 @@
 Chola "Formulario de Contacto" {
-    Paja "Complete sus datos" [macanazo=20]
-    Troja "datos" [brazada=400, pata=16] {
+    Casaca "Complete sus datos" [macanazo=20]
+    Guacal "datos" [recio=400, pata=16] {
         Chunche "Nombre" [jetabierta="Nombre completo"]
         Chunche "Correo" [jetabierta="correo@ejemplo.com"]
         Chunche "Mensaje" [palancón=120]
     }
-    Troja "acciones" [chainear=center] {
+    Guacal "acciones" [chainear=center] {
         Cheque "Enviar" [chinola=verde, zape=enviarFormulario]
         Cheque "Cancelar" [chinola=gris, zape=cancelar]
     }

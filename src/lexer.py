@@ -1,7 +1,34 @@
 import ply.lex as lex
 
 from .errors import LexicalError
-from .modismos import MODISMOS
+
+MODISMOS = {
+    "chola": "VENTANA",
+    "cheque": "BOTON",
+    "chunche": "INPUT",
+    "casaca": "TEXTO",
+    "visaje": "IMAGEN",
+    "guacal": "CONTENEDOR",
+}
+
+ATRIBUTOS = {
+    "chinola": "color",
+    "tusa": "fondo",
+    "recio": "ancho",
+    "palancón": "alto",
+    "pata": "margen",
+    "macanazo": "tamanho",
+    "chainear": "alinear",
+    "jetabierta": "placeholder",
+    "no_funca": "alt",
+    "zape": "click",
+    "jalón": "fuente",
+}
+
+
+def canonico_atributo(nombre: str) -> str:
+    return ATRIBUTOS.get(nombre.lower(), nombre.lower())
+
 
 RESERVED = {palabra.capitalize(): tipo for palabra, tipo in MODISMOS.items()}
 

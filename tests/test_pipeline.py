@@ -6,8 +6,7 @@ sys.path.insert(0, str(Path(__file__).resolve().parents[1]))
 
 from main import compilar
 from src.errors import LexicalError, SemanticError, SyntaxErrorDSL
-from src.lexer import build_lexer
-from src.modismos import MODISMOS, ATRIBUTOS
+from src.lexer import MODISMOS, ATRIBUTOS, build_lexer
 from src.parser import build_parser
 
 
@@ -37,7 +36,7 @@ class TestModismos(unittest.TestCase):
         self.assertEqual(ATRIBUTOS["chinola"], "color")
         self.assertEqual(ATRIBUTOS["zape"], "click")
         self.assertEqual(ATRIBUTOS["jetabierta"], "placeholder")
-        self.assertEqual(ATRIBUTOS["brazada"], "ancho")
+        self.assertEqual(ATRIBUTOS["recio"], "ancho")
         self.assertEqual(ATRIBUTOS["tusa"], "fondo")
 
     def test_ventana_es_chola(self):
@@ -79,7 +78,7 @@ class TestParser(unittest.TestCase):
         self.assertEqual(boton.atributos["click"], "ok")
 
     def test_anidamiento(self):
-        src = 'Chola "App" { Troja "c" { Paja "h" } }'
+        src = 'Chola "App" { Guacal "c" { Casaca "h" } }'
         ast = ast_de(src)
         cont = ast.cuerpo[0]
         self.assertEqual(len(cont.hijos), 1)
@@ -106,14 +105,14 @@ class TestCodegen(unittest.TestCase):
 
     def test_imagen(self):
         html = compilar(
-            'Chola "App" { Visaje "img.png" [perra="Foto"] }'
+            'Chola "App" { Visaje "img.png" [no_funca="Foto"] }'
         )
         self.assertIn("<img", html)
         self.assertIn('src="img.png"', html)
         self.assertIn('alt="Foto"', html)
 
     def test_contenedor_anidado(self):
-        src = 'Chola "App" { Troja "c" { Paja "hola" } }'
+        src = 'Chola "App" { Guacal "c" { Casaca "hola" } }'
         html = compilar(src)
         self.assertIn("<div", html)
         self.assertIn("hola", html)
@@ -124,7 +123,7 @@ class TestCodegen(unittest.TestCase):
 
     def test_medida_invalida(self):
         with self.assertRaises(SemanticError):
-            compilar('Chola "App" { Cheque "x" [brazada=grande] }')
+            compilar('Chola "App" { Cheque "x" [recio=grande] }')
 
 
 class TestEjemplos(unittest.TestCase):

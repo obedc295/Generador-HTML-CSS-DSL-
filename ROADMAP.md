@@ -48,7 +48,7 @@ guacamaya/
 ├── main.py                 ← CLI: python3 main.py entrada.guacamaya -o salida.html
 ├── src/
 │   ├── __init__.py
-│   ├── modismos.py         ← diccionario hondureñismos → tokens/canónicos
+│   ├── lexer.py           ← lexer + diccionario hondureñismos → tokens/canónicos
 │   ├── errors.py           ← excepciones con línea (léxico / sintáctico / semántico)
 │   ├── lexer.py            ← ply.lex: tokens, patrones, palabras reservadas
 │   ├── parser.py           ← ply.yacc: reglas de producción → construye el AST
@@ -75,7 +75,7 @@ python3 main.py examples/ejemplo1_basico.guacamaya -o output/ejemplo1.html
 
 ## 4. Diseño del lenguaje `guacamaya`
 
-El vocabulario usa **hondureñismos y campesinismos verificados** (fuentes en §7.5): Bentley *Diccionario campesino hondureño*, Amaya Amador *Prisión Verde*, Wikipedia, Membreño, jerga actual. Cada modismo se mapea a un token interno en `src/modismos.py`.
+El vocabulario usa **hondureñismos y campesinismos verificados** (fuentes en §7.5): Bentley *Diccionario campesino hondureño*, Amaya Amador *Prisión Verde*, Wikipedia, Membreño, jerga actual. Cada modismo se mapea a un token interno en `src/lexer.py`.
 
 > *Blanca Olmedo* (Lucila Gamero de Medina) usa lenguaje refinado/romántico; no aporta modismos rurales al DSL.
 
@@ -83,9 +83,9 @@ El vocabulario usa **hondureñismos y campesinismos verificados** (fuentes en §
 
 ```
 Chola "Mi App" {
-    Paja "Bienvenido a guacamaya" [macanazo=24, chainear=center]
+    Casaca "Bienvenido a guacamaya" [macanazo=24, chainear=center]
     Cheque "Guardar" [chinola=azul, tusa=blanco, zape=guardarDatos]
-    Chunche "Nombre" [jetabierta="Escriba su nombre", brazada=300]
+    Chunche "Nombre" [jetabierta="Escriba su nombre", recio=300]
 }
 ```
 
@@ -96,9 +96,9 @@ Chola "Mi App" {
 | `Chola` | casa, rural HN (Bentley, Wikipedia) | `VENTANA` | raíz del documento; recibe el título |
 | `Cheque` | todo bien, OK (jerga HN) | `BOTON` | genera `<button>` |
 | `Chunche` | cosa, objeto, artilugio (Wikipedia) | `INPUT` | genera `<label>` + `<input>` |
-| `Paja` | hablar, conversación (jerga HN) | `TEXTO` | genera `<p>` |
+| `Casaca` | abrigo/casaca (jerga HN) | `TEXTO` | genera `<p>` |
 | `Visaje` | mueca, gesto (Wikipedia) | `IMAGEN` | genera `<img>` |
-| `Troja` | granero/almacén de maíz (**Bentley**) | `CONTENEDOR` | genera `<div>` anidado |
+| `Guacal` | recipiente (jerga HN) | `CONTENEDOR` | genera `<div>` anidado |
 
 ### 4.3 Atributos soportados (campesinismos → semántica)
 
@@ -106,13 +106,13 @@ Chola "Mi App" {
 |---------|---------------------------|---------|---------------------|------------|
 | `chinola` | betún para zapatos (Wikipedia) | `color` | color de texto | `color:` |
 | `tusa` | hoja de la mazorca (**Bentley**) | `fondo` | color de fondo | `background-color:` |
-| `brazada` | medida con brazos abiertos (**Bentley**) | `ancho` | ancho | `width:` |
+| `recio` | recio, firme (jerga HN) | `ancho` | ancho | `width:` |
 | `palancón` | alto y delgado (stnhn) | `alto` | alto | `height:` |
 | `pata` | pie/borde (jerga HN) | `margen` | margen | `margin:` |
 | `macanazo` | montón, cantidad (jerga.net) | `tamanho` | tamaño de fuente | `font-size:` |
 | `chainear` | limpiar, sacar brillo (Wikipedia) | `alinear` | alineación | `text-align:` |
 | `jetabierta` | despistado (Wikipedia) | `placeholder` | texto guía del input | atributo HTML |
-| `perra` | cuento, historia (Wikipedia) | `alt` | texto alternativo | atributo HTML |
+| `no_funca` | no funciona (jerga HN) | `alt` | texto alternativo | atributo HTML |
 | `zape` | golpe (Wikipedia) | `click` | handler de clic | `onclick="fn()"` |
 | `jalón` | aventón, viaje (Wikipedia) | `fuente` | origen/URL | `src=` |
 
@@ -131,9 +131,9 @@ Traducción: `p_atributo` en el parser llama a `canonico_atributo()`; el codegen
 | `VENTANA` | palabra reservada | `Chola` |
 | `BOTON` | palabra reservada | `Cheque` |
 | `INPUT` | palabra reservada | `Chunche` |
-| `TEXTO` | palabra reservada | `Paja` |
+| `TEXTO` | palabra reservada | `Casaca` |
 | `IMAGEN` | palabra reservada | `Visaje` |
-| `CONTENEDOR` | palabra reservada | `Troja` |
+| `CONTENEDOR` | palabra reservada | `Guacal` |
 | `CADENA` | `"([^"\\]|\\.)*"` | `"Mi App"` |
 | `NUMERO` | `\d+(\.\d+)?` | `300`, `24.5` |
 | `COLOR_HEX` | `\#[0-9a-fA-F]{6}` | `#0066cc` |

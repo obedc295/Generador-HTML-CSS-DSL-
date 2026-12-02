@@ -3,17 +3,26 @@
 <head>
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
-  <title>Mi App</title>
+  <title>Galeria</title>
   <style>
-  .texto-1 { font-size: 24px; text-align: center }
-  .boton-2 { color: #0066cc; background-color: #ffffff }
-  .input-3 { width: 300px }
+  .texto-1 { font-size: 28px; text-align: center; color: #222222 }
+  .contenedor-2 { width: 800px; margin: auto }
+  .imagen-3 { width: 400px }
+  .imagen-4 { width: 400px }
+  .contenedor-5 { background-color: #888888; margin: 8px }
+  .texto-6 { text-align: center; color: #ffffff }
+  .boton-7 { color: #0066cc }
   </style>
 </head>
 <body>
-    <p class="texto-1">Bienvenido a guacamaya</p>
-    <button class="boton-2" onclick="guardarDatos()">Guardar</button>
-    <label class="input-3" for="input-3">Nombre</label>
-    <input class="input-3" id="input-3" type="text" placeholder="Escriba su nombre">
+    <p class="texto-1">Nuestra galeria</p>
+    <div class="contenedor-2">
+      <img class="imagen-3" src="https://picsum.photos/400/250" alt="Foto 1">
+      <img class="imagen-4" src="https://picsum.photos/400/250" alt="Foto 2">
+      <div class="contenedor-5">
+        <p class="texto-6">Proyecto final de Compiladores</p>
+        <button class="boton-7" onclick="cargarMas()">Ver mas</button>
+      </div>
+    </div>
 </body>
 </html>

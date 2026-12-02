@@ -2,8 +2,7 @@ import ply.yacc as yacc
 
 from .ast import Boton, Contenedor, Imagen, Input, Programa, Texto
 from .errors import SyntaxErrorDSL
-from .lexer import tokens
-from .modismos import canonico_atributo
+from .lexer import canonico_atributo, tokens
 
 
 def p_programa(p):
