@@ -1,5 +1,5 @@
-Ventana "Mi App" {
-    Texto "Bienvenido a guacamaya" [tamanho=24, alinear=center]
-    Boton "Guardar" [color=azul, fondo=blanco, click=guardarDatos]
-    Input "Nombre" [placeholder="Escriba su nombre", ancho=300]
+Chola "Mi App" {
+    Casaca "Bienvenido a guacamaya" [macanazo=24, chainear=center]
+    Cheque "Guardar" [chinola=azul, tusa=blanco, zape=guardarDatos]
+    Chunche "Nombre" [jetabierta="Escriba su nombre", recio=300]
 }

@@ -2,7 +2,8 @@
 
 **DSL para describir layouts visuales → HTML/CSS limpio**
 
-Proyecto final del curso de Compiladores (III PAC 2026). `guacamaya` es un lenguaje de dominio específico (DSL) ultra simplificado: escribes una interfaz con palabras como `Ventana`, `Boton` o `Input`, y un traductor en Python la convierte en un archivo HTML/CSS ejecutable en el navegador.
+Proyecto final del curso de Compiladores (III PAC 2026). `guacamaya` es un lenguaje de dominio específico (DSL) ultra simplificado: escribes una interfaz con **hondureñismos y vocabulario campesino** como `Chola`, `Cheque`, `Guacal` o `Tusa`, y un traductor en Python la convierte en un archivo HTML/CSS ejecutable en el navegador.
+
 
 ## Requisitos
 
@@ -12,7 +13,7 @@ Proyecto final del curso de Compiladores (III PAC 2026). `guacamaya` es un lengu
 ## Instalación
 
 ```bash
-git clone <url-del-repo>
+git clone https://github.com/obedc295/guacamaya
 cd guacamaya
 pip install -r requirements.txt
 ```
@@ -39,39 +40,43 @@ Luego abre `output/ejemplo1.html` en el navegador.
 ## El lenguaje
 
 ```
-Ventana "Mi App" {
-    Texto "Bienvenido a guacamaya" [tamanho=24, alinear=center]
-    Boton "Guardar" [color=azul, fondo=blanco, click=guardarDatos]
-    Input "Nombre" [placeholder="Escriba su nombre", ancho=300]
+Chola "Mi App" {
+    Casaca "Bienvenido a guacamaya" [macanazo=24, chainear=center]
+    Cheque "Guardar" [chinola=azul, tusa=blanco, zape=guardarDatos]
+    Chunche "Nombre" [jetabierta="Escriba su nombre", recio=300]
 }
 ```
 
-### Palabras clave
+### Palabras clave (hondureñismos y campesinismos)
 
-| Palabra | Genera |
-|---------|--------|
-| `Ventana "título" { ... }` | documento HTML raíz con `<title>` |
-| `Boton "texto"` | `<button>` |
-| `Input "etiqueta"` | `<label>` + `<input>` |
-| `Texto "contenido"` | `<p>` |
-| `Imagen "src"` | `<img>` |
-| `Contenedor "nombre" { ... }` | `<div>` anidado |
+| Modismo | Significado real | Fuente | Genera |
+|---------|------------------|--------|--------|
+| `Chola "título" { ... }` | casa (rural HN) | Bentley / Wikipedia | documento HTML raíz con `<title>` |
+| `Cheque "texto"` | todo bien, OK | jerga HN (del *check* inglés) | `<button>` |
+| `Chunche "etiqueta"` | cosa, objeto, artilugio | Wikipedia HN | `<label>` + `<input>` |
+| `Casaca "contenido"` | abrigo/casaca | jerga HN | `<p>` |
+| `Visaje "src"` | mueca, gesto | Wikipedia HN | `<img>` |
+| `Guacal "nombre" { ... }` | recipiente | jerga HN | `<div>` anidado |
 
-### Atributos
+### Atributos (campesinismos y modismos)
 
-Se escriben entre corchetes, separados por coma: `[color=azul, ancho=300]`
+Se escriben entre corchetes, separados por coma: `[chinola=azul, recio=300]`
 
-| Atributo | Significado | Salida CSS |
-|----------|-------------|------------|
-| `color` | color de texto | `color:` |
-| `fondo` | color de fondo | `background-color:` |
-| `ancho` / `alto` | dimensiones (`300`, `300px`, `50%`, `auto`) | `width:` / `height:` |
-| `margen` | margen exterior | `margin:` |
-| `tamanho` | tamaño de fuente | `font-size:` |
-| `alinear` | `left` / `center` / `right` | `text-align:` |
-| `placeholder` | texto guía del input | atributo HTML |
-| `alt` | texto alternativo de imagen | atributo HTML |
-| `click` | nombre de función | `onclick="fn()"` |
+| Modismo | Significado real | Fuente | Interno | Salida CSS |
+|---------|------------------|--------|---------|------------|
+| `chinola` | betún para limpiar zapatos | Wikipedia HN | `color` | `color:` |
+| `tusa` | hojas que envuelven la mazorca | **Bentley** | `fondo` | `background-color:` |
+| `recio` | recio, firme | jerga HN | `ancho` | `width:` |
+| `palancón` | alto y delgado | stnhn.com | `alto` | `height:` |
+| `pata` | pie (borde) | jerga HN | `margen` | `margin:` |
+| `macanazo` | montón, cantidad | jerga.net | `tamanho` | `font-size:` |
+| `chainear` | limpiar, sacar brillo | Wikipedia HN | `alinear` | `text-align:` |
+| `jetabierta` | despistado | Wikipedia HN | `placeholder` | atributo HTML |
+| `no_funca` | no funciona | jerga HN | `alt` | atributo HTML |
+| `zape` | golpe | Wikipedia HN | `click` | `onclick="fn()"` |
+| `jalón` | aventón, viaje | Wikipedia HN | `fuente` | `src=` |
+
+El parser traduce cada modismo a su nombre canónico interno (diccionario en `src/lexer.py`); el codegen solo ve los nombres canónicos.
 
 Colores nombrados: `azul`, `rojo`, `verde`, `amarillo`, `negro`, `blanco`, `gris`, o hex `#RRGGBB`.
 
@@ -82,7 +87,7 @@ Comentarios: línea que inicia con `#`.
 | Archivo | Contenido |
 |---------|-----------|
 | `examples/ejemplo1_basico.guacamaya` | título, texto, botón e input |
-| `examples/ejemplo2_formulario.guacamaya` | formulario con contenedores anidados |
+| `examples/ejemplo2_formulario.guacamaya` | formulario con guacales anidados |
 | `examples/ejemplo3_layout.guacamaya` | galería con imágenes y layout |
 
 Los HTML ya generados de estos ejemplos están en `output/`.
@@ -101,6 +106,7 @@ archivo .guacamaya
 
 | Archivo | Responsabilidad |
 |---------|-----------------|
+| `src/lexer.py` | análisis léxico + diccionario de modismos → token/canónico |
 | `src/lexer.py` | análisis léxico: tokens, palabras reservadas, patrones regex |
 | `src/parser.py` | análisis sintáctico: reglas de producción → AST |
 | `src/ast.py` | nodos del árbol de sintaxis abstracta |
@@ -116,9 +122,16 @@ guacamaya/
 ├── requirements.txt
 ├── ROADMAP.md
 ├── src/
+│   └── lexer.py       ← lexer + diccionario de modismos
 ├── examples/
 ├── tests/
 └── output/
+```
+
+## Tests
+
+```bash
+python3 -m unittest tests.test_pipeline -v
 ```
 
 ## Licencia

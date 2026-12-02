@@ -1,11 +1,11 @@
-Ventana "Galeria" {
-    Texto "Nuestra galeria" [tamanho=28, alinear=center, color=negro]
-    Contenedor "principal" [ancho=800, margen=auto] {
-        Imagen "https://picsum.photos/400/250" [alt="Foto 1", ancho=400]
-        Imagen "https://picsum.photos/400/250" [alt="Foto 2", ancho=400]
-        Contenedor "pie" [fondo=gris, margen=8] {
-            Texto "Proyecto final de Compiladores" [alinear=center, color=blanco]
-            Boton "Ver mas" [color=azul, click=cargarMas]
+Chola "Galeria" {
+    Casaca "Nuestra galeria" [macanazo=28, chainear=center, chinola=negro]
+    Guacal "principal" [recio=800, pata=auto] {
+        Visaje "https://picsum.photos/400/250" [no_funca="Foto 1", recio=400]
+        Visaje "https://picsum.photos/400/250" [no_funca="Foto 2", recio=400]
+        Guacal "pie" [tusa=gris, pata=8] {
+            Casaca "Proyecto final de Compiladores" [chainear=center, chinola=blanco]
+            Cheque "Ver mas" [chinola=azul, zape=cargarMas]
         }
     }
 }
