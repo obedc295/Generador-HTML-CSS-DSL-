@@ -4,17 +4,6 @@
 
 Proyecto final del curso de Compiladores (III PAC 2026). `guacamaya` es un lenguaje de dominio específico (DSL) ultra simplificado: escribes una interfaz con **hondureñismos y vocabulario campesino** como `Chola`, `Cheque`, `Guacal` o `Tusa`, y un traductor en Python la convierte en un archivo HTML/CSS ejecutable en el navegador.
 
-### Fuentes de los modismos
-
-| Fuente | Aporte |
-|--------|--------|
-| Bentley, J. W. — *Diccionario campesino hondureño*, Ceiba 42(2), 2001 | palabras rurales: `tusa`, `chola`, `champa`, `guacal` |
-| Amaya Amador, R. — *Prisión Verde* (1940/1974) | lenguaje bananero/campeño |
-| *Anexo:Hondureñismos* — Wikipedia | hondureñismos generales |
-| jerga.net, El Heraldo, stnhn.com | jerga coloquial actual |
-| Membreño, A. — *Hondureñismos* (1895/1897) | vocabulario provincial clásico |
-
-> Nota: *Blanca Olmedo* (Lucila Gamero de Medina, 1903) usa lenguaje refinado/romántico, sin modismos rurales; no aporta vocabulario para este DSL.
 
 ## Requisitos
 
