@@ -13,7 +13,7 @@ Proyecto final del curso de Compiladores (III PAC 2026). `guacamaya` es un lengu
 ## Instalación
 
 ```bash
-git clone https://github.com/obedc295/guacamaya/
+git clone https://github.com/obedc295/guacamaya
 cd guacamaya
 pip install -r requirements.txt
 ```
