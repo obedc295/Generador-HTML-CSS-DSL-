@@ -3,6 +3,7 @@ import ply.yacc as yacc
 from .ast import Boton, Contenedor, Imagen, Input, Programa, Texto
 from .errors import SyntaxErrorDSL
 from .lexer import tokens
+from .modismos import canonico_atributo
 
 
 def p_programa(p):
@@ -77,7 +78,7 @@ def p_resto_atributos_empty(p):
 
 def p_atributo(p):
     """atributo : IDENT IGUAL valor"""
-    p[0] = {p[1]: p[3]}
+    p[0] = {canonico_atributo(p[1]): p[3]}
 
 
 def p_valor_cadena(p):

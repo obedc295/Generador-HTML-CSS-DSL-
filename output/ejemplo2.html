@@ -1,0 +1,31 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Formulario de Contacto</title>
+  <style>
+  .texto-1 { font-size: 20px }
+  .contenedor-2 { width: 400px; margin: 16px }
+  .input-5 { height: 120px }
+  .contenedor-6 { text-align: center }
+  .boton-7 { color: #339966 }
+  .boton-8 { color: #888888 }
+  </style>
+</head>
+<body>
+    <p class="texto-1">Complete sus datos</p>
+    <div class="contenedor-2">
+      <label class="input-3" for="input-3">Nombre</label>
+      <input class="input-3" id="input-3" type="text" placeholder="Nombre completo">
+      <label class="input-4" for="input-4">Correo</label>
+      <input class="input-4" id="input-4" type="text" placeholder="correo@ejemplo.com">
+      <label class="input-5" for="input-5">Mensaje</label>
+      <input class="input-5" id="input-5" type="text">
+    </div>
+    <div class="contenedor-6">
+      <button class="boton-7" onclick="enviarFormulario()">Enviar</button>
+      <button class="boton-8" onclick="cancelar()">Cancelar</button>
+    </div>
+</body>
+</html>

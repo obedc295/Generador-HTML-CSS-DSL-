@@ -1,15 +1,9 @@
 import ply.lex as lex
 
 from .errors import LexicalError
+from .modismos import MODISMOS
 
-RESERVED = {
-    "Ventana": "VENTANA",
-    "Boton": "BOTON",
-    "Input": "INPUT",
-    "Texto": "TEXTO",
-    "Imagen": "IMAGEN",
-    "Contenedor": "CONTENEDOR",
-}
+RESERVED = {palabra.capitalize(): tipo for palabra, tipo in MODISMOS.items()}
 
 tokens = (
     list(RESERVED.values())
@@ -54,7 +48,7 @@ def t_NUMERO(t):
 
 
 def t_IDENT(t):
-    r"[A-Za-z_][A-Za-z0-9_]*"
+    r"[A-Za-z_áéíóúüñÁÉÍÓÚÜÑ][A-Za-z0-9_áéíóúüñÁÉÍÓÚÜÑ]*"
     t.type = RESERVED.get(t.value, "IDENT")
     return t
 
@@ -83,6 +77,6 @@ def build_lexer():
 
 if __name__ == "__main__":
     lexer = build_lexer()
-    lexer.input('Ventana "Mi App" { Boton "Guardar" [color=azul] }')
+    lexer.input('Chola "Mi App" { Cheque "Guardar" [chinola=azul] }')
     for tok in lexer:
         print(tok)

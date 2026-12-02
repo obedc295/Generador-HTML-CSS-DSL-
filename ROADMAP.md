@@ -48,6 +48,7 @@ guacamaya/
 ├── main.py                 ← CLI: python3 main.py entrada.guacamaya -o salida.html
 ├── src/
 │   ├── __init__.py
+│   ├── modismos.py         ← diccionario hondureñismos → tokens/canónicos
 │   ├── errors.py           ← excepciones con línea (léxico / sintáctico / semántico)
 │   ├── lexer.py            ← ply.lex: tokens, patrones, palabras reservadas
 │   ├── parser.py           ← ply.yacc: reglas de producción → construye el AST
@@ -58,7 +59,7 @@ guacamaya/
 │   ├── ejemplo2_formulario.guacamaya
 │   └── ejemplo3_layout.guacamaya
 ├── tests/
-│   └── test_pipeline.py    ← pruebas unitarias (por crear)
+│   └── test_pipeline.py    ← 18 pruebas unitarias
 └── output/                 ← HTML generados
 ```
 
@@ -74,42 +75,50 @@ python3 main.py examples/ejemplo1_basico.guacamaya -o output/ejemplo1.html
 
 ## 4. Diseño del lenguaje `guacamaya`
 
+El vocabulario usa **hondureñismos y campesinismos verificados** (fuentes en §7.5): Bentley *Diccionario campesino hondureño*, Amaya Amador *Prisión Verde*, Wikipedia, Membreño, jerga actual. Cada modismo se mapea a un token interno en `src/modismos.py`.
+
+> *Blanca Olmedo* (Lucila Gamero de Medina) usa lenguaje refinado/romántico; no aporta modismos rurales al DSL.
+
 ### 4.1 Ejemplo
 
 ```
-Ventana "Mi App" {
-    Texto "Bienvenido a guacamaya" [tamanho=24, alinear=center]
-    Boton "Guardar" [color=azul, fondo=blanco, click=guardarDatos]
-    Input "Nombre" [placeholder="Escriba su nombre", ancho=300]
+Chola "Mi App" {
+    Paja "Bienvenido a guacamaya" [macanazo=24, chainear=center]
+    Cheque "Guardar" [chinola=azul, tusa=blanco, zape=guardarDatos]
+    Chunche "Nombre" [jetabierta="Escriba su nombre", brazada=300]
 }
 ```
 
-### 4.2 Vocabulario (palabras reservadas)
+### 4.2 Vocabulario (palabras reservadas = hondureñismos/campesinismos)
 
-| Palabra clave | Función |
-|---------------|---------|
-| `Ventana` | raíz del documento; recibe el título |
-| `Boton` | genera `<button>` |
-| `Input` | genera `<label>` + `<input>` |
-| `Texto` | genera `<p>` |
-| `Imagen` | genera `<img>` |
-| `Contenedor` | genera `<div>` anidado (permite layout) |
+| Modismo | Significado real (fuente) | Token interno | Función |
+|---------|---------------------------|---------------|---------|
+| `Chola` | casa, rural HN (Bentley, Wikipedia) | `VENTANA` | raíz del documento; recibe el título |
+| `Cheque` | todo bien, OK (jerga HN) | `BOTON` | genera `<button>` |
+| `Chunche` | cosa, objeto, artilugio (Wikipedia) | `INPUT` | genera `<label>` + `<input>` |
+| `Paja` | hablar, conversación (jerga HN) | `TEXTO` | genera `<p>` |
+| `Visaje` | mueca, gesto (Wikipedia) | `IMAGEN` | genera `<img>` |
+| `Troja` | granero/almacén de maíz (**Bentley**) | `CONTENEDOR` | genera `<div>` anidado |
 
-### 4.3 Atributos soportados (semántica)
+### 4.3 Atributos soportados (campesinismos → semántica)
 
-| Atributo | Significado | Salida CSS |
-|----------|-------------|------------|
-| `color` | color de texto | `color:` |
-| `fondo` | color de fondo | `background-color:` |
-| `ancho` / `alto` | dimensiones (`300`, `300px`, `50%`, `auto`) | `width:` / `height:` |
-| `margen` | margen exterior | `margin:` |
-| `tamanho` | tamaño de fuente | `font-size:` |
-| `alinear` | `left` / `center` / `right` | `text-align:` |
-| `placeholder` | texto guía del input | atributo HTML |
-| `alt` | texto alternativo de imagen | atributo HTML |
-| `click` | nombre de función (demo en vivo) | `onclick="fn()"` |
+| Modismo | Significado real (fuente) | Interno | Significado técnico | Salida CSS |
+|---------|---------------------------|---------|---------------------|------------|
+| `chinola` | betún para zapatos (Wikipedia) | `color` | color de texto | `color:` |
+| `tusa` | hoja de la mazorca (**Bentley**) | `fondo` | color de fondo | `background-color:` |
+| `brazada` | medida con brazos abiertos (**Bentley**) | `ancho` | ancho | `width:` |
+| `palancón` | alto y delgado (stnhn) | `alto` | alto | `height:` |
+| `pata` | pie/borde (jerga HN) | `margen` | margen | `margin:` |
+| `macanazo` | montón, cantidad (jerga.net) | `tamanho` | tamaño de fuente | `font-size:` |
+| `chainear` | limpiar, sacar brillo (Wikipedia) | `alinear` | alineación | `text-align:` |
+| `jetabierta` | despistado (Wikipedia) | `placeholder` | texto guía del input | atributo HTML |
+| `perra` | cuento, historia (Wikipedia) | `alt` | texto alternativo | atributo HTML |
+| `zape` | golpe (Wikipedia) | `click` | handler de clic | `onclick="fn()"` |
+| `jalón` | aventón, viaje (Wikipedia) | `fuente` | origen/URL | `src=` |
 
-Colores nombrados reconocidos: `azul`, `rojo`, `verde`, `amarillo`, `negro`, `blanco`, `gris` + hex `#RRGGBB`.
+Valores de color (sin cambiar): `azul`, `rojo`, `verde`, `amarillo`, `negro`, `blanco`, `gris` + hex `#RRGGBB`.
+
+Traducción: `p_atributo` en el parser llama a `canonico_atributo()`; el codegen solo recibe nombres canónicos (`color`, `fondo`, …).
 
 ---
 
@@ -119,16 +128,16 @@ Colores nombrados reconocidos: `azul`, `rojo`, `verde`, `amarillo`, `negro`, `bl
 
 | Token | Patrón (regex) | Ejemplo de lexema |
 |-------|----------------|-------------------|
-| `VENTANA` | palabra reservada | `Ventana` |
-| `BOTON` | palabra reservada | `Boton` |
-| `INPUT` | palabra reservada | `Input` |
-| `TEXTO` | palabra reservada | `Texto` |
-| `IMAGEN` | palabra reservada | `Imagen` |
-| `CONTENEDOR` | palabra reservada | `Contenedor` |
+| `VENTANA` | palabra reservada | `Chola` |
+| `BOTON` | palabra reservada | `Cheque` |
+| `INPUT` | palabra reservada | `Chunche` |
+| `TEXTO` | palabra reservada | `Paja` |
+| `IMAGEN` | palabra reservada | `Visaje` |
+| `CONTENEDOR` | palabra reservada | `Troja` |
 | `CADENA` | `"([^"\\]|\\.)*"` | `"Mi App"` |
 | `NUMERO` | `\d+(\.\d+)?` | `300`, `24.5` |
 | `COLOR_HEX` | `\#[0-9a-fA-F]{6}` | `#0066cc` |
-| `IDENT` | `[A-Za-z_][A-Za-z0-9_]*` | `color`, `guardarDatos` |
+| `IDENT` | `[A-Za-z_áéíóúüñ…][A-Za-z0-9_áéíóúüñ…]*` | `chinola`, `palancón`, `guardarDatos` |
 | `LLAVE_ABRE` / `LLAVE_CIERRA` | `\{` / `\}` | `{` `}` |
 | `CORCHETE_ABRE` / `CORCHETE_CIERRA` | `\[` / `\]` | `[` `]` |
 | `COMA` / `IGUAL` | `,` / `=` | `,` `=` |
@@ -276,6 +285,14 @@ Tabla 5.4 + explicación del recorrido del AST.
 4. W3C — especificación HTML: https://www.w3.org/TR/html52/
 5. MDN Web Docs — CSS Reference: https://developer.mozilla.org/es/docs/Web/CSS
 6. Enunciado del proyecto (Proyecto Generador de Interfaces Gráficas o HTML/CSS desde un DSL).
+7. Bentley, J. W. — «Diccionario campesino hondureño», *Ceiba* 42(2):79–157, 2001. https://revistas.zamorano.edu/CEIBA/article/view/396
+8. Amaya Amador, R. — *Prisión Verde* (1940; ed. 1974). Lenguaje bananero/campeño.
+9. Membreño, A. de J. — *Hondureñismos: vocabulario de los provincialismos de Honduras* (1895/1897). https://es.wikipedia.org/wiki/Anexo:Hondure%C3%B1ismos
+10. *Anexo:Hondureñismos* — Wikipedia. https://es.wikipedia.org/wiki/Anexo:Hondure%C3%B1ismos
+11. Jerga hondureña — jerga.net. https://jerga.net/jerga-hondurena/
+12. Madrid, Y. — «200 palabras y expresiones de Honduras y su significado», *El Heraldo*, 26/12/2022. https://www.elheraldo.hn/honduras/200-palabras-y-expresiones-honduras-y-su-significado-hondurenismos-AF11361212
+13. «Modismos hondureños y su significado» — STN Honduras, 2021. https://stnhn.com/modismos-hondurenos-y-su-significado/
+14. Gamero de Medina, L. — *Blanca Olmedo* (1903). Novela romántica hondureña (lenguaje fino; sin modismos rurales).
 
 ---
 

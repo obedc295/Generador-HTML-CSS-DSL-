@@ -1,12 +1,12 @@
-Ventana "Formulario de Contacto" {
-    Texto "Complete sus datos" [tamanho=20]
-    Contenedor "datos" [ancho=400, margen=16] {
-        Input "Nombre" [placeholder="Nombre completo"]
-        Input "Correo" [placeholder="correo@ejemplo.com"]
-        Input "Mensaje" [alto=120]
+Chola "Formulario de Contacto" {
+    Paja "Complete sus datos" [macanazo=20]
+    Troja "datos" [brazada=400, pata=16] {
+        Chunche "Nombre" [jetabierta="Nombre completo"]
+        Chunche "Correo" [jetabierta="correo@ejemplo.com"]
+        Chunche "Mensaje" [palancón=120]
     }
-    Contenedor "acciones" [alinear=center] {
-        Boton "Enviar" [color=verde, click=enviarFormulario]
-        Boton "Cancelar" [color=gris, click=cancelar]
+    Troja "acciones" [chainear=center] {
+        Cheque "Enviar" [chinola=verde, zape=enviarFormulario]
+        Cheque "Cancelar" [chinola=gris, zape=cancelar]
     }
 }
