@@ -16,7 +16,7 @@ Chola "Tienda Catracha - Catálogo y Pedidos" {
         }
 
         Guacal "tarjeta_artesania" [tusa=blanco, recio=860, pata=12, chainear=center] {
-            Visaje "https://picsum.photos/id/292/500/240" [no_funca="Canasta de Junco", recio=450, palancón=220, pata=8]
+            Visaje "../img/images.jpg" [no_funca="Canasta de Junco", recio=450, palancón=220, pata=8]
             Casaca "Artesanía en Junco de Santa Bárbara" [chinola=#0f172a, macanazo=20, pata=6]
             Casaca "Tejida a mano por artesanos locales - L. 320.00" [chinola=#475569, macanazo=15, pata=6]
             Cheque "Agregar Artesanía" [tusa=#0284c7, chinola=blanco, recio=180, palancón=38, pata=8, zape=agregarArtesania]
