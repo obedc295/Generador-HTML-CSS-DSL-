@@ -7,5 +7,3 @@ __pycache__/
 *.py[cod]
 *$py.class
 
-# Salida generada por el compilador Guacamaya (opcional)
-output/

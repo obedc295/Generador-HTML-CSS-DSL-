@@ -1,0 +1,81 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Tienda Catracha - Catálogo y Pedidos</title>
+  <style>
+  .contenedor-1 { background-color: #0f172a; margin: 12px; text-align: center }
+  .texto-2 { color: #38bdf8; font-size: 14px; margin: 6px }
+  .texto-3 { color: #ffffff; font-size: 28px; margin: 8px }
+  .imagen-4 { width: 600px; height: 180px; margin: 10px }
+  .contenedor-5 { background-color: #f1f5f9; width: 960px; margin: 16px; text-align: center }
+  .texto-6 { color: #0f172a; font-size: 24px; margin: 12px }
+  .contenedor-7 { background-color: #ffffff; width: 860px; margin: 12px; text-align: center }
+  .imagen-8 { width: 450px; height: 220px; margin: 8px }
+  .texto-9 { color: #0f172a; font-size: 20px; margin: 6px }
+  .texto-10 { color: #475569; font-size: 15px; margin: 6px }
+  .boton-11 { background-color: #0284c7; color: #ffffff; width: 180px; height: 38px; margin: 8px }
+  .contenedor-12 { background-color: #ffffff; width: 860px; margin: 12px; text-align: center }
+  .imagen-13 { width: 450px; height: 220px; margin: 8px }
+  .texto-14 { color: #0f172a; font-size: 20px; margin: 6px }
+  .texto-15 { color: #475569; font-size: 15px; margin: 6px }
+  .boton-16 { background-color: #0284c7; color: #ffffff; width: 180px; height: 38px; margin: 8px }
+  .texto-17 { color: #0369a1; font-size: 15px; margin: 12px }
+  .contenedor-18 { background-color: #e2e8f0; width: 960px; margin: 16px; text-align: center }
+  .texto-19 { color: #0f172a; font-size: 24px; margin: 10px }
+  .texto-20 { color: #475569; font-size: 15px; margin: 8px }
+  .contenedor-21 { background-color: #ffffff; width: 760px; margin: 16px; text-align: left }
+  .input-22 { width: 700px; height: 36px; margin: 8px }
+  .input-23 { width: 700px; height: 36px; margin: 8px }
+  .input-24 { width: 700px; height: 36px; margin: 8px }
+  .input-25 { width: 700px; height: 90px; margin: 8px }
+  .contenedor-26 { margin: 16px; text-align: center }
+  .boton-27 { background-color: #16a34a; color: #ffffff; width: 170px; height: 42px; margin: 8px }
+  .boton-28 { background-color: #f59e0b; color: #0f172a; width: 170px; height: 42px; margin: 8px }
+  .boton-29 { background-color: #1e293b; color: #ffffff; width: 170px; height: 42px; margin: 8px }
+  </style>
+</head>
+<body>
+    <div class="contenedor-1">
+      <p class="texto-2">TIENDA CATRACHA</p>
+      <p class="texto-3">Auténtico sabor y artesanía de Honduras</p>
+      <img class="imagen-4" src="https://picsum.photos/id/425/600/220" alt="Café de altura">
+    </div>
+    <div class="contenedor-5">
+      <p class="texto-6">Productos Destacados</p>
+      <div class="contenedor-7">
+        <img class="imagen-8" src="https://picsum.photos/id/425/500/240" alt="Café Orgánico Marcala">
+        <p class="texto-9">Café Orgánico de Marcala (1 lb)</p>
+        <p class="texto-10">Tueste medio con notas a chocolate y panela - L. 180.00</p>
+        <button class="boton-11" onclick="agregarCafe()">Agregar Café</button>
+      </div>
+      <div class="contenedor-12">
+        <img class="imagen-13" src="https://picsum.photos/id/292/500/240" alt="Canasta de Junco">
+        <p class="texto-14">Artesanía en Junco de Santa Bárbara</p>
+        <p class="texto-15">Tejida a mano por artesanos locales - L. 320.00</p>
+        <button class="boton-16" onclick="agregarArtesania()">Agregar Artesanía</button>
+      </div>
+      <p class="texto-17">Envíos rápidos a los 18 departamentos</p>
+    </div>
+    <div class="contenedor-18">
+      <p class="texto-19">Haz tu pedido o cotización</p>
+      <p class="texto-20">Completa tus datos y te contactamos por WhatsApp</p>
+      <div class="contenedor-21">
+        <label class="input-22" for="input-22">Nombre completo</label>
+        <input class="input-22" id="input-22" type="text" placeholder="Ej. Juan Pérez">
+        <label class="input-23" for="input-23">Correo electrónico</label>
+        <input class="input-23" id="input-23" type="text" placeholder="juan@correo.com">
+        <label class="input-24" for="input-24">Teléfono / WhatsApp</label>
+        <input class="input-24" id="input-24" type="text" placeholder="+504 9999-9999">
+        <label class="input-25" for="input-25">Detalle del pedido</label>
+        <input class="input-25" id="input-25" type="text" placeholder="Escribe qué productos deseas...">
+      </div>
+      <div class="contenedor-26">
+        <button class="boton-27" onclick="enviarFormulario()">Enviar Pedido</button>
+        <button class="boton-28" onclick="limpiarCampos()">Limpiar Datos</button>
+        <button class="boton-29" onclick="cargarCatalogo()">Ver Catálogo PDF</button>
+      </div>
+    </div>
+</body>
+</html>

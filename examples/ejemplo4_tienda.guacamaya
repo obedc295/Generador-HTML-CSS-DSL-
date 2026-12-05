@@ -1,0 +1,45 @@
+Chola "Tienda Catracha - Catálogo y Pedidos" {
+    Guacal "barra_superior" [tusa=#0f172a, pata=12, chainear=center] {
+        Casaca "TIENDA CATRACHA" [chinola=#38bdf8, macanazo=14, pata=6]
+        Casaca "Auténtico sabor y artesanía de Honduras" [chinola=blanco, macanazo=28, pata=8]
+        Visaje "https://picsum.photos/id/425/600/220" [no_funca="Café de altura", recio=600, palancón=180, pata=10]
+    }
+
+    Guacal "seccion_productos" [tusa=#f1f5f9, recio=960, pata=16, chainear=center] {
+        Casaca "Productos Destacados" [chinola=#0f172a, macanazo=24, pata=12]
+
+        Guacal "tarjeta_cafe" [tusa=blanco, recio=860, pata=12, chainear=center] {
+            Visaje "https://picsum.photos/id/425/500/240" [no_funca="Café Orgánico Marcala", recio=450, palancón=220, pata=8]
+            Casaca "Café Orgánico de Marcala (1 lb)" [chinola=#0f172a, macanazo=20, pata=6]
+            Casaca "Tueste medio con notas a chocolate y panela - L. 180.00" [chinola=#475569, macanazo=15, pata=6]
+            Cheque "Agregar Café" [tusa=#0284c7, chinola=blanco, recio=180, palancón=38, pata=8, zape=agregarCafe]
+        }
+
+        Guacal "tarjeta_artesania" [tusa=blanco, recio=860, pata=12, chainear=center] {
+            Visaje "https://picsum.photos/id/292/500/240" [no_funca="Canasta de Junco", recio=450, palancón=220, pata=8]
+            Casaca "Artesanía en Junco de Santa Bárbara" [chinola=#0f172a, macanazo=20, pata=6]
+            Casaca "Tejida a mano por artesanos locales - L. 320.00" [chinola=#475569, macanazo=15, pata=6]
+            Cheque "Agregar Artesanía" [tusa=#0284c7, chinola=blanco, recio=180, palancón=38, pata=8, zape=agregarArtesania]
+        }
+
+        Casaca "Envíos rápidos a los 18 departamentos" [chinola=#0369a1, macanazo=15, pata=12]
+    }
+
+    Guacal "seccion_formulario" [tusa=#e2e8f0, recio=960, pata=16, chainear=center] {
+        Casaca "Haz tu pedido o cotización" [chinola=#0f172a, macanazo=24, pata=10]
+        Casaca "Completa tus datos y te contactamos por WhatsApp" [chinola=#475569, macanazo=15, pata=8]
+
+        Guacal "caja_campos" [tusa=blanco, recio=760, pata=16, chainear=left] {
+            Chunche "Nombre completo" [jetabierta="Ej. Juan Pérez", recio=700, palancón=36, pata=8]
+            Chunche "Correo electrónico" [jetabierta="juan@correo.com", recio=700, palancón=36, pata=8]
+            Chunche "Teléfono / WhatsApp" [jetabierta="+504 9999-9999", recio=700, palancón=36, pata=8]
+            Chunche "Detalle del pedido" [jetabierta="Escribe qué productos deseas...", recio=700, palancón=90, pata=8]
+        }
+
+        Guacal "barra_botones" [pata=16, chainear=center] {
+            Cheque "Enviar Pedido" [tusa=#16a34a, chinola=blanco, recio=170, palancón=42, pata=8, zape=enviarFormulario]
+            Cheque "Limpiar Datos" [tusa=#f59e0b, chinola=#0f172a, recio=170, palancón=42, pata=8, zape=limpiarCampos]
+            Cheque "Ver Catálogo PDF" [tusa=#1e293b, chinola=blanco, recio=170, palancón=42, pata=8, zape=cargarCatalogo]
+        }
+    }
+}
