@@ -1,7 +1,7 @@
 Chola "Galeria" {
     Casaca "Nuestra galeria" [macanazo=28, chainear=center, chinola=negro]
     Guacal "principal" [recio=800, pata=auto] {
-        Visaje "https://picsum.photos/400/250" [no_funca="Foto 1", recio=400]
+        Visaje "../img/microsoft-hackathon-hackathon.gif" [no_funca="Foto 1", recio=400]
         Visaje "https://picsum.photos/400/250" [no_funca="Foto 2", recio=400]
         Guacal "pie" [tusa=gris, pata=8] {
             Casaca "Proyecto final de Compiladores" [chainear=center, chinola=blanco]

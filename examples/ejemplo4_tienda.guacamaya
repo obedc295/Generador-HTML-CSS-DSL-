@@ -2,7 +2,7 @@ Chola "Tienda Catracha - Catálogo y Pedidos" {
     Guacal "barra_superior" [tusa=#0f172a, pata=12, chainear=center] {
         Casaca "TIENDA CATRACHA" [chinola=#38bdf8, macanazo=14, pata=6]
         Casaca "Auténtico sabor y artesanía de Honduras" [chinola=blanco, macanazo=28, pata=8]
-        Visaje "https://picsum.photos/id/425/600/220" [no_funca="Café de altura", recio=600, palancón=180, pata=10]
+        Visaje "../img/buendia-catracho.gif" [no_funca="Café de altura", recio=600, palancón=230, pata=10]
     }
 
     Guacal "seccion_productos" [tusa=#f1f5f9, recio=960, pata=16, chainear=center] {
